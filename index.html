@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أناقة شوب — Anaqa Shop</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --pink: #e84393;
+  --pink-dark: #c2185b;
+  --pink-light: #fce4ec;
+  --gold: #d4a574;
+  --gold-dark: #b8864a;
+  --dark: #2d1b36;
+  --text: #3c2a4a;
+  --text-muted: #7a6a85;
+  --gray-light: #faf5f7;
+  --border: #f0e6ec;
+  --white: #fff;
+  --green: #25d366;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+body { font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif; color: var(--text); background: var(--gray-light); }
+a { text-decoration: none; color: inherit; }
+/* Topbar */
+.topbar { background: var(--dark); color: #e0d0e8; padding: 6px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.topbar a { color: #e0d0e8; margin-right: 12px; font-size: 12px; }
+.topbar a:hover { color: var(--gold); }
+/* Header */
+header { background: var(--white); border-bottom: 3px solid var(--pink); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 68px; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 24px; font-weight: 900; color: var(--dark); letter-spacing: -0.5px; }
+.logo span { color: var(--pink); }
+.logo-sub { font-size: 10px; color: var(--text-muted); display: block; margin-top: -2px; }
+nav { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+nav button { background: none; border: none; padding: 6px 11px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted); border-radius: 6px; border-bottom: 2px solid transparent; transition: all 0.15s; white-space: nowrap; }
+nav button:hover { background: var(--pink-light); color: var(--pink-dark); }
+nav button.active { color: var(--pink-dark); border-bottom-color: var(--pink); background: var(--pink-light); }
+.cart-btn { background: var(--pink) !important; color: #fff !important; border-radius: 8px !important; position: relative; }
+.cart-btn:hover { background: var(--pink-dark) !important; }
+.cart-badge { display: none; position: absolute; top: -6px; left: -6px; background: var(--dark); color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; font-weight: 700; align-items: center; justify-content: center; }
+.cart-badge.show { display: flex; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+/* Hero */
+.hero {   background: linear-gradient(135deg, rgba(45,27,54,0.85) 0%, rgba(232,67,147,0.75) 50%, rgba(212,165,116,0.7) 100%), url('images/42882.jpg'); background-size: cover; background-position: center; color: #fff; padding: 60px 20px; text-align: center; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.hero p { font-size: 15px; opacity: 0.9; max-width: 520px; margin: 0 auto 20px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.btn-primary { background: var(--gold); color: #fff; border: none; border-radius: 30px; padding: 12px 32px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(212,165,116,0.4); }
+.btn-secondary { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); border-radius: 30px; padding: 12px 32px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+/* Sections */
+.section { padding: 30px 20px; }
+.section-title { text-align: center; font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+.section-sub { text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+/* Products Grid */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; max-width: 1100px; margin: 0 auto; }
+.product-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.2s; cursor: pointer; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+.prod-img { min-height: 160px; max-height: 260px; background: var(--pink-light); display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--pink); overflow: hidden; }
+.prod-img img { width: 100%; height: auto; max-height: 260px; object-fit: contain; }
+.prod-body { padding: 10px 12px; }
+.prod-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+.prod-price { font-size: 15px; font-weight: 800; color: var(--pink); }
+.prod-old-price { font-size: 11px; color: var(--text-muted); text-decoration: line-through; margin-right: 5px; }
+.prod-btn { width: 100%; margin-top: 8px; background: var(--pink-light); color: var(--pink-dark); border: none; border-radius: 8px; padding: 8px 0; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.prod-btn:hover { background: var(--pink); color: #fff; }
+.prod-btn.added { background: var(--pink); color: #fff; }
+/* Categories Grid */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; max-width: 800px; margin: 0 auto; }
+.cat-card { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); text-align: center; cursor: pointer; transition: all 0.2s; padding-bottom: 12px; }
+.cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.cat-img { height: 120px; background: var(--pink-light); display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--pink); overflow: hidden; }
+.cat-img img { width: 100%; height: 100%; object-fit: cover; }
+.cat-name { font-size: 14px; font-weight: 700; color: var(--dark); margin-top: 8px; }
+/* Why Us */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; }
+.feature-card { background: var(--white); border-radius: 12px; padding: 20px 16px; text-align: center; box-shadow: var(--shadow); }
+.feat-icon { font-size: 30px; margin-bottom: 8px; }
+.feat-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.feat-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+/* Testimonials */
+.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; }
+.test-card { background: var(--white); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); border-right: 4px solid var(--pink); }
+.test-text { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 8px; font-style: italic; }
+.test-author { font-size: 12px; color: var(--pink-dark); font-weight: 700; }
+/* Shop Banner */
+.shop-banner { background: linear-gradient(135deg, var(--pink), var(--dark)); color: #fff; padding: 40px 20px; text-align: center; }
+.shop-banner h1 { font-size: 28px; margin-bottom: 8px; }
+.shop-banner p { font-size: 14px; opacity: 0.85; }
+/* Filters */
+.filters { background: var(--white); padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.filters select, .filters input { border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 12px; outline: none; font-family: inherit; }
+.filters select:focus, .filters input:focus { border-color: var(--pink); }
+.filters label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+/* Contact */
+.contact-hero { background: linear-gradient(135deg, var(--dark), var(--pink)); color: #fff; padding: 40px 20px; text-align: center; }
+.contact-hero h1 { font-size: 28px; margin-bottom: 8px; }
+.contact-hero p { font-size: 14px; opacity: 0.85; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+.contact-card { background: var(--white); border-radius: 10px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
+.contact-card .icon { font-size: 24px; margin-bottom: 6px; }
+.contact-card .label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+.contact-card .value { font-size: 13px; font-weight: 700; color: var(--dark); }
+.contact-card .value a { color: var(--pink-dark); }
+.contact-form { max-width: 500px; margin: 20px auto; padding: 0 20px; }
+.contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 13px; outline: none; font-family: inherit; margin-bottom: 10px; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--pink); }
+/* About */
+.about-hero { background: linear-gradient(135deg, var(--dark), var(--gold)); color: #fff; padding: 50px 20px; text-align: center; }
+.about-hero h1 { font-size: 28px; margin-bottom: 10px; }
+.about-content { max-width: 700px; margin: 20px auto; padding: 0 20px; line-height: 1.8; font-size: 14px; color: var(--text); }
+.about-img { width: 100%; max-width: 600px; height: auto; min-height: 260px; background: var(--pink-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 20px auto; overflow: hidden; }
+.about-img img { width: 100%; height: auto; object-fit: cover; border-radius: 12px; }
+/* Sales Banner */
+.sales-banner { background: linear-gradient(135deg, #e53935, #ff6f00); color: #fff; padding: 50px 20px; text-align: center; }
+.sales-banner h1 { font-size: 36px; margin-bottom: 8px; }
+.sales-banner p { font-size: 15px; opacity: 0.9; }
+/* Footer */
+footer { background: var(--dark); color: #ccc; padding: 30px 20px 16px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+.footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+.footer-col a { display: block; color: #aaa; font-size: 12px; margin-bottom: 5px; transition: color 0.15s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { text-align: center; padding-top: 16px; margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #888; }
+/* Cart Panel */
+#cart-panel { display: none; position: fixed; top: 0; left: 0; height: 100vh; width: 310px; background: var(--white); box-shadow: 4px 0 24px rgba(0,0,0,0.15); z-index: 500; flex-direction: column; }
+#cart-panel.open { display: flex; }
+.cart-header { background: var(--pink); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; }
+.cart-header button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+.cart-items { flex: 1; overflow-y: auto; padding: 12px; }
+.cart-item { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.cart-item-name { font-size: 12px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+.cart-item-single { font-size: 11px; color: var(--pink); font-weight: 600; margin-bottom: 4px; }
+.cart-qty-row { display: flex; align-items: center; gap: 4px; margin-bottom: 3px; }
+.qty-btn { background: var(--pink-light); border: none; border-radius: 4px; width: 24px; height: 24px; font-size: 14px; cursor: pointer; font-weight: 700; color: var(--pink-dark); }
+.qty-input { width: 36px; border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; font-size: 12px; font-weight: 700; text-align: center; outline: none; }
+.cart-sub { font-size: 11px; color: var(--dark); margin-top: 3px; text-align: left; font-weight: 600; }
+.cart-empty { text-align: center; color: var(--text-muted); font-size: 13px; padding: 40px 0; }
+.cart-footer { padding: 14px 16px; border-top: 2px solid var(--border); }
+.cart-total { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+.btn-whatsapp { width: 100%; background: var(--green); color: #fff; border: none; border-radius: 8px; padding: 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-whatsapp:hover { background: #1da851; }
+.cart-footer-actions { display: flex; gap: 6px; margin-top: 8px; }
+.cart-footer-actions button { flex: 1; border: none; border-radius: 6px; padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.btn-confirm { background: var(--pink-light); color: var(--pink-dark); }
+.btn-cancel { background: #ffebee; color: #c62828; }
+/* Admin */
+.admin-header { background: var(--dark); color: #fff; padding: 24px 20px; text-align: center; }
+.admin-header h2 { font-size: 18px; }
+.admin-tabs { display: flex; gap: 4px; padding: 10px 20px; background: var(--white); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.admin-tabs button { background: none; border: none; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 6px; }
+.admin-tabs button.active { background: var(--pink-light); color: var(--pink-dark); }
+.admin-section { display: none; padding: 16px 20px; }
+.admin-section.active { display: block; }
+.admin-card { background: var(--white); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.admin-card h3 { font-size: 14px; color: var(--dark); margin-bottom: 10px; }
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 300; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: 14px; padding: 24px; width: 340px; max-width: 95vw; box-shadow: 0 8px 40px rgba(0,0,0,0.18); }
+.modal h3 { color: var(--dark); font-size: 16px; margin-bottom: 16px; }
+.modal label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px; margin-top: 10px; }
+.modal input, .modal textarea, .modal select { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px; outline: none; font-family: inherit; resize: vertical; }
+.modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--pink); }
+.modal-btns { display: flex; gap: 8px; margin-top: 16px; }
+.btn-modal-cancel { flex: 1; background: var(--gray-light); border: none; border-radius: 6px; padding: 9px; font-size: 13px; cursor: pointer; font-weight: 600; color: var(--text-muted); }
+.btn-modal-save { flex: 2; background: var(--pink); border: none; border-radius: 6px; padding: 9px; font-size: 13px; cursor: pointer; font-weight: 700; color: #fff; }
+/* Product detail overlay */
+.detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; align-items: center; justify-content: center; }
+.detail-overlay.open { display: flex; }
+.detail-box { background: var(--white); border-radius: 14px; width: 420px; max-width: 92vw; max-height: 90vh; overflow-y: auto; position: relative; }
+.detail-close { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.3); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 16px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; }
+.detail-img { max-height: 420px; background: var(--pink-light); display: flex; align-items: center; justify-content: center; font-size: 50px; color: var(--pink); overflow: hidden; }
+.detail-img img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+.detail-body { padding: 16px 18px; }
+.detail-name { font-size: 18px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+.detail-price { font-size: 20px; font-weight: 800; color: var(--pink); margin-bottom: 8px; }
+.detail-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
+.detail-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+.detail-info { font-size: 12px; color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+.detail-info strong { color: var(--dark); }
+.detail-actions { display: flex; gap: 8px; }
+.detail-actions button { flex: 1; border: none; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+/* Login */
+#login-overlay .modal { width: 300px; }
+/* Orders section */
+.admin-orders { margin-top: 14px; }
+.order-card { background: var(--gray-light); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+.order-card-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px; color: var(--text-muted); }
+.order-status { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.order-status.new { background: #d4edda; color: #155724; }
+.order-status.shipped { background: #cce5ff; color: #004085; }
+.order-status.delivered { background: #d1ecf1; color: #0c5460; }
+.order-status.cancelled { background: #f8d7da; color: #721c24; }
+/* Admin responsive table */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.admin-table th { background: var(--pink-light); color: var(--pink-dark); padding: 8px 10px; text-align: right; font-weight: 700; }
+.admin-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+/* Responsive */
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 6px; }
+  nav { width: 100%; justify-content: center; }
+  nav button { font-size: 11px; padding: 4px 8px; }
+  .hero { min-height: 340px; padding: 40px 16px; }
+  .hero h1 { font-size: 26px; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <span>🌸 أناقة شوب — Anaqa Shop</span>
+  <div>
+    <a href="tel:0675328590">0675328590</a>
+    <a href="https://wa.me/212675328590">واتساب</a>
+    <a href="mailto:anahoa190@gmail.com">anahoa190@gmail.com</a>
+    <a href="#" id="admin-btn" onclick="event.preventDefault();toggleAdmin()" style="font-size:16px;font-weight:700;letter-spacing:2px;color:var(--gold)">...</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div>
+    <div class="logo">أناقة <span>شوب</span></div>
+    <div class="logo-sub">Anaqa Shop — ملابس البنات</div>
+  </div>
+  <nav>
+    <button class="active" data-tab="home" onclick="showTab('home', event)">الرئيسية</button>
+    <button data-tab="shop" onclick="showTab('shop', event)">المتجر</button>
+    <button data-tab="sales" onclick="showTab('sales', event)">التخفيضات</button>
+    <button data-tab="about" onclick="showTab('about', event)">من نحن</button>
+    <button data-tab="contact" onclick="showTab('contact', event)">تواصل معنا</button>
+    <button class="admin-only" data-tab="admin" onclick="showTab('admin', event)" style="display:none">لوحة التحكم</button>
+    <button class="cart-btn" onclick="toggleCart()">السلة <span id="cart-badge" class="cart-badge"></span></button>
+  </nav>
+</header>
+
+<!-- ==================== HOME ==================== -->
+<div id="tab-home" class="tab-content active">
+  <div class="hero">
+    <h1>أناقة البنات… من أول نظرة</h1>
+    <p>اكتشفي تشكيلة مختارة من ملابس البنات: فساتين، أطقم، بيجامات، جاكيتات وإكسسوارات. جودة ممتازة، مقاسات متنوعة، وتوصيل سريع داخل المغرب.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showTab('shop', event)">تسوقي الآن</button>
+      <button class="btn-secondary" onclick="showTab('shop', event)">شاهدي الجديد</button>
+    </div>
+  </div>
+
+  <!-- Best Sellers -->
+  <div class="section">
+    <div class="section-title">الأكثر مبيعاً</div>
+    <div class="section-sub">القطع التي اختارتها الأمهات أكثر هذا الأسبوع</div>
+    <div class="products-grid" id="bestsellers-grid"></div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section" style="background:var(--white)">
+    <div class="section-title">تسوقي حسب الفئة</div>
+    <div class="section-sub">كل اللي بغيتي فمكان واحد</div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterShop('فساتين')"><div class="cat-img"><img src="images/42884.jpg" alt="فساتين"></div><div class="cat-name">فساتين</div></div>
+      <div class="cat-card" onclick="filterShop('أطقم')"><div class="cat-img"><img src="images/42882.jpg" alt="أطقم"></div><div class="cat-name">أطقم</div></div>
+      <div class="cat-card" onclick="filterShop('شتوي')"><div class="cat-img"><img src="images/42883.jpg" alt="ملابس شتوية"></div><div class="cat-name">ملابس شتوية</div></div>
+      <div class="cat-card" onclick="filterShop('إكسسوارات')"><div class="cat-img"><img src="images/42884.jpg" alt="إكسسوارات"></div><div class="cat-name">إكسسوارات</div></div>
+    </div>
+  </div>
+
+  <!-- Why Us -->
+  <div class="section">
+    <div class="section-title">لماذا يختارنا الزبناء؟</div>
+    <div class="section-sub">نحرص على تقديم أفضل تجربة تسوق ليكي ولصغيرتك</div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feat-icon">✅</div><div class="feat-title">جودة وخامة مضمونة</div><div class="feat-desc">نختار القطع بعناية باش نضمنو ليكي الجودة</div></div>
+      <div class="feature-card"><div class="feat-icon">📏</div><div class="feat-title">مقاسات واضحة</div><div class="feat-desc">دليل مقاسات يساعدك تختاري المقاس الصحيح</div></div>
+      <div class="feature-card"><div class="feat-icon">🔄</div><div class="feat-title">استبدال وإرجاع</div><div class="feat-desc">حسب الشروط والأحكام باش تكوني مرتاحة</div></div>
+      <div class="feature-card"><div class="feat-icon">🚚</div><div class="feat-title">توصيل سريع</div><div class="feat-desc">والدفع عند الاستلام فجميع المدن المغربية</div></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section" style="background:var(--white)">
+    <div class="section-title">آراء الزبناء</div>
+    <div class="section-sub">شنو كيقولو اللي جربو?</div>
+    <div class="test-grid">
+      <div class="test-card"><div class="test-text">"جودة رائعة والمقاس جا صحيح. بنتي فرحات بزاف بالفسطان!"</div><div class="test-author">— أم ريان</div></div>
+      <div class="test-card"><div class="test-text">"التوصيل كان سريع والتغليف زوين. راح نعاود نطلب."</div><div class="test-author">— أم يوسف</div></div>
+      <div class="test-card"><div class="test-text">"تشكيلة كتحمّق، بزاف ديال الخيارات والأسعار معقولة. شكراً!"</div><div class="test-author">— أم آية</div></div>
+    </div>
+  </div>
+
+  <!-- Instagram Gallery -->
+  <div class="section">
+    <div class="section-title">📸 تابعونا على إنستغرام</div>
+    <div class="section-sub">شوفي الجديد أول بأول @intimates.cleopatra</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-width:700px;margin:0 auto">
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank"><div class="cat-card" style="padding:0"><div class="cat-img" style="height:140px"><img src="images/42882.jpg" alt="إنستغرام"></div></div></a>
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank"><div class="cat-card" style="padding:0"><div class="cat-img" style="height:140px"><img src="images/42883.jpg" alt="إنستغرام"></div></div></a>
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank"><div class="cat-card" style="padding:0"><div class="cat-img" style="height:140px"><img src="images/42884.jpg" alt="إنستغرام"></div></div></a>
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank"><div class="cat-card" style="padding:0"><div class="cat-img" style="height:140px"><img src="images/42882.jpg" alt="إنستغرام"></div></div></a>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#833ab4,#fd1d1d,#f77737);color:#fff;border-radius:30px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">تابعينا على إنستغرام 📷</a>
+    </div>
+  </div>
+
+  <!-- Video Gallery -->
+  <div class="section" style="background:var(--white);text-align:center">
+    <div class="section-title">🎥 شوفي التشكيلة عن قرب</div>
+    <div class="section-sub">فيديوهات حية للمنتجات</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:550px;margin:20px auto 0">
+      <div class="cat-card" style="padding:0;cursor:pointer" onclick="openVideo('vid1')">
+        <div class="cat-img" style="height:140px;position:relative">
+          <img src="images/42882.jpg" alt="">
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;transition:transform 0.2s">▶️</div>
+        </div>
+        <div class="cat-name">تشكيلة 1</div>
+      </div>
+      <div class="cat-card" style="padding:0;cursor:pointer" onclick="openVideo('vid2')">
+        <div class="cat-img" style="height:140px;position:relative">
+          <img src="images/42883.jpg" alt="">
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;transition:transform 0.2s">▶️</div>
+        </div>
+        <div class="cat-name">تشكيلة 2</div>
+      </div>
+      <div class="cat-card" style="padding:0;cursor:pointer" onclick="openVideo('vid3')">
+        <div class="cat-img" style="height:140px;position:relative">
+          <img src="images/42884.jpg" alt="">
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;transition:transform 0.2s">▶️</div>
+        </div>
+        <div class="cat-name">تشكيلة 3</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==================== SHOP ==================== -->
+<div id="tab-shop" class="tab-content">
+  <div class="shop-banner">
+    <h1>المتجر</h1>
+    <p>اختاري الفئة، حددي المقاس والسعر، وكمّلي الطلب بسهولة</p>
+  </div>
+  <div class="filters">
+    <label>الفئة:</label>
+    <select id="shop-cat" onchange="renderShop()">
+      <option value="">الكل</option>
+      <option value="فساتين">فساتين</option>
+      <option value="أطقم">أطقم</option>
+      <option value="شتوي">ملابس شتوية</option>
+      <option value="إكسسوارات">إكسسوارات</option>
+    </select>
+    <label>السعر من:</label>
+    <input type="number" id="price-from" placeholder="من" oninput="renderShop()" style="width:70px">
+    <label>إلى:</label>
+    <input type="number" id="price-to" placeholder="إلى" oninput="renderShop()" style="width:70px">
+    <input type="text" id="shop-search" placeholder="🔍 بحث..." oninput="renderShop()">
+  </div>
+  <div class="section">
+    <div class="products-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== SALES ==================== -->
+<div id="tab-sales" class="tab-content">
+  <div class="sales-banner">
+    <h1>🔥 التخفيضات</h1>
+    <p>عروض محدودة على قطع مختارة. الكمية محدودة—استفيدي قبل نفاذ المخزون!</p>
+  </div>
+  <div class="section">
+    <div class="products-grid" id="sales-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<div id="tab-about" class="tab-content">
+  <div class="about-hero">
+    <h1>من نحن</h1>
+  </div>
+  <div class="about-content">
+    <p>نحن <strong>أناقة شوب</strong>، متجر متخصص في ملابس البنات. نختار القطع بعناية ونركز على الجودة والراحة والتصميم. هدفنا هو تقديم تجربة تسوق سهلة وآمنة مع خدمة زبناء محترمة وتوصيل سريع.</p>
+    <p>نوصل لجميع المدن المغربية، والدفع عند الاستلام متوفر. تابعونا على إنستغرام باش تشوفو الجديد أول بأول.</p>
+  </div>
+  <div class="about-img"><img src="images/42883.jpg" alt="أناقة شوب"></div>
+</div>
+
+<!-- ==================== CONTACT ==================== -->
+<div id="tab-contact" class="tab-content">
+  <div class="contact-hero">
+    <h1>تواصل معنا</h1>
+    <p>يسعدنا مساعدتك في المقاسات، الطلبات، أو تتبع الشحن</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="icon">📞</div><div class="label">واتساب</div><div class="value"><a href="https://wa.me/212675328590">0675328590</a></div></div>
+    <div class="contact-card"><div class="icon">📷</div><div class="label">إنستغرام</div><div class="value"><a href="https://www.instagram.com/intimates.cleopatra" target="_blank">@intimates.cleopatra</a></div></div>
+    <div class="contact-card"><div class="icon">✉️</div><div class="label">البريد الإلكتروني</div><div class="value"><a href="mailto:anahoa190@gmail.com">anahoa190@gmail.com</a></div></div>
+  </div>
+  <div class="contact-form">
+    <input type="text" id="contact-name" placeholder="الاسم">
+    <input type="tel" id="contact-phone" placeholder="رقم الهاتف">
+    <input type="text" id="contact-subject" placeholder="الموضوع">
+    <textarea id="contact-msg" rows="4" placeholder="رسالتك..."></textarea>
+    <button onclick="sendContactMsg()" style="width:100%;background:var(--pink);color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer">إرسال</button>
+  </div>
+  <div class="section">
+    <div class="section-title">مدن التوصيل</div>
+    <div style="text-align:center;font-size:13px;color:var(--text-muted);max-width:500px;margin:0 auto;line-height:2">
+      الدار البيضاء • الرباط • فاس • مراكش • طنجة • أكادير • مكناس • وجدة • تطوان • الحسيمة • العيون • الداخلة وجميع المدن المغربية
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN ==================== -->
+<div id="tab-admin" class="tab-content">
+  <div class="admin-header"><h2>لوحة التحكم — أناقة شوب</h2></div>
+  <div class="admin-tabs">
+    <button class="active" onclick="showAdminTab('dashboard',event)">الإحصائيات</button>
+    <button onclick="showAdminTab('products',event)">المنتجات</button>
+    <button onclick="showAdminTab('orders',event)">الطلبات</button>
+    <button onclick="showAdminTab('settings',event)">الإعدادات</button>
+  </div>
+
+  <div class="admin-section active" id="admin-dashboard">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px">
+      <div class="admin-card" style="text-align:center"><h3>إجمالي الطلبات</h3><div id="stats-total" style="font-size:24px;font-weight:800;color:var(--pink)">0</div></div>
+      <div class="admin-card" style="text-align:center"><h3>المنتجات</h3><div id="stats-products" style="font-size:24px;font-weight:800;color:var(--pink)">0</div></div>
+    </div>
+  </div>
+
+  <div class="admin-section" id="admin-products">
+    <div class="admin-card">
+      <h3>إضافة منتج جديد</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+        <input type="text" id="ap-name" placeholder="اسم المنتج">
+        <input type="text" id="ap-cat" placeholder="الفئة (فساتين/أطقم/شتوي/إكسسوارات)">
+        <input type="number" id="ap-price" placeholder="السعر (درهم)">
+        <input type="number" id="ap-old" placeholder="السعر القديم (اختياري)">
+        <input type="text" id="ap-sizes" placeholder="المقاسات (S,M,L)">
+        <input type="text" id="ap-colors" placeholder="الألوان">
+        <textarea id="ap-desc" rows="2" placeholder="وصف المنتج"></textarea>
+        <textarea id="ap-details" rows="2" placeholder="التفاصيل (الخامة، العمر، العناية...)"></textarea>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label style="background:var(--pink-light);color:var(--pink-dark);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer">📸 اختيار صورة <input type="file" id="ap-img" accept="image/*" style="display:none" onchange="previewAdminImg(this)"></label>
+        <span id="ap-img-name" style="font-size:11px;color:var(--text-muted)"></span>
+        <img id="ap-img-preview" style="height:50px;border-radius:6px;display:none">
+      </div>
+      <button onclick="addProduct()" style="margin-top:8px;background:var(--pink);color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer">➕ إضافة المنتج</button>
+    </div>
+    <div class="admin-card">
+      <h3>المنتجات الحالية</h3>
+      <div id="admin-products-list"></div>
+    </div>
+  </div>
+
+  <div class="admin-section" id="admin-orders">
+    <div class="admin-card">
+      <h3>الطلبات</h3>
+      <div id="admin-orders-list"></div>
+    </div>
+  </div>
+
+  <div class="admin-section" id="admin-settings">
+    <div class="admin-card">
+      <h3>إعدادات المتجر</h3>
+      <div style="display:grid;gap:8px;max-width:400px">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted)">ثمن التوصيل (درهم)</label>
+        <input type="number" id="set-delivery" value="30" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted)">عدد أيام التوصيل</label>
+        <input type="text" id="set-delay" value="2-4 أيام" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px">
+        <button onclick="saveSettings()" style="background:var(--pink);color:#fff;border:none;border-radius:6px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px">💾 حفظ الإعدادات</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>صور الموقع — Site Images</h3>
+      <div style="display:grid;gap:8px;max-width:400px">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted)">صورة الرئيسية (Hero) — رابط URL</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="text" id="set-hero-img" placeholder="https://..." style="flex:1;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px">
+          <label style="background:var(--pink-light);color:var(--pink-dark);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">📸 رفع <input type="file" accept="image/*" style="display:none" onchange="uploadSiteImg(this,'hero')"></label>
+        </div>
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted)">صورة من نحن (About) — رابط URL</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="text" id="set-about-img" placeholder="https://..." style="flex:1;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px">
+          <label style="background:var(--pink-light);color:var(--pink-dark);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">📸 رفع <input type="file" accept="image/*" style="display:none" onchange="uploadSiteImg(this,'about')"></label>
+        </div>
+        <button onclick="saveSiteImages()" style="background:var(--pink);color:#fff;border:none;border-radius:6px;padding:8px;font-size:12px;font-weight:700;cursor:pointer">💾 حفظ صور الموقع</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>تعديل بيانات الدخول</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:400px">
+        <input type="text" id="set-admin-user" placeholder="اسم المستخدم الجديد" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px">
+        <input type="password" id="set-admin-pass" placeholder="كلمة السر الجديدة" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px">
+        <input type="password" id="set-admin-pass2" placeholder="تأكيد كلمة السر" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px">
+        <button onclick="changeAdminCreds()" style="background:var(--pink);color:#fff;border:none;border-radius:6px;padding:8px;font-size:12px;font-weight:700;cursor:pointer">تغيير البيانات</button>
+      </div>
+      <div id="creds-msg" style="font-size:11px;color:var(--green);margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>أناقة شوب</h4>
+      <a href="#" onclick="showTab('shop',event)">المتجر</a>
+      <a href="#" onclick="showTab('sales',event)">التخفيضات</a>
+      <a href="#" onclick="showTab('about',event)">من نحن</a>
+      <a href="#" onclick="showTab('contact',event)">تواصل معنا</a>
+    </div>
+    <div class="footer-col">
+      <h4>سياسات</h4>
+      <a href="#">سياسة الاستبدال والإرجاع</a>
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">شروط الاستخدام</a>
+    </div>
+    <div class="footer-col">
+      <h4>طرق الدفع</h4>
+      <a>💵 الدفع عند الاستلام</a>
+      <a>🏦 تحويل بنكي</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <a href="https://wa.me/212675328590">📞 0675328590</a>
+      <a href="https://www.instagram.com/intimates.cleopatra" target="_blank">📷 إنستغرام</a>
+      <a href="mailto:anahoa190@gmail.com">✉️ anahoa190@gmail.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 أناقة شوب — Anaqa Shop. جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- Cart Panel -->
+<div id="cart-panel">
+  <div class="cart-header">
+    <span>🛒 سلة المشتريات</span>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">السلة فاضية</div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total" id="cart-total"></div>
+    <button class="btn-whatsapp" onclick="sendWhatsApp()">💬 أرسلي الطلب عبر واتساب</button>
+    <div class="cart-footer-actions">
+      <button class="btn-confirm" onclick="confirmOrder()">✅ تأكيد الطلب</button>
+      <button class="btn-cancel" onclick="cancelOrder()">🗑️ إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="login-overlay">
+  <div class="modal" style="width:300px">
+    <h3>🔐 تسجيل الدخول — الإدارة</h3>
+    <label>اسم المستخدم</label>
+    <input type="text" id="login-user" placeholder="admin">
+    <label>كلمة السر</label>
+    <input type="password" id="login-pass" placeholder="••••••••">
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="document.getElementById('login-overlay').classList.remove('open')">إلغاء</button>
+      <button class="btn-modal-save" onclick="adminLogin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- Address Modal -->
+<div class="modal-overlay" id="address-overlay">
+  <div class="modal" style="width:340px">
+    <h3>📍 عنوان التوصيل</h3>
+    <label>المدينة</label>
+    <input type="text" id="addr-city" placeholder="مثال: الدار البيضاء">
+    <label>العنوان كامل</label>
+    <textarea id="addr-full" rows="3" placeholder="الحي، الشارع، رقم..."></textarea>
+    <label>رقم الهاتف</label>
+    <input type="tel" id="addr-phone" placeholder="06XXXXXXXX">
+    <label>الاسم الكامل</label>
+    <input type="text" id="addr-name" placeholder="الاسم">
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeAddress()">إلغاء</button>
+      <button class="btn-modal-save" onclick="submitAddress()">✅ تأكيد الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="detail-overlay" id="detail-overlay">
+  <div class="detail-box">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-img" id="detail-img"></div>
+    <div class="detail-body">
+      <div class="detail-name" id="detail-name"></div>
+      <div class="detail-price" id="detail-price"></div>
+      <div class="detail-old" id="detail-old"></div>
+      <div class="detail-desc" id="detail-desc"></div>
+      <div class="detail-info" id="detail-info"></div>
+      <div class="detail-actions">
+        <button style="background:var(--pink);color:#fff" onclick="addFromDetail()">➕ أضيفي للسلة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div class="detail-overlay" id="video-overlay">
+  <div class="detail-box" style="width:90vw;max-width:800px;background:#000">
+    <button class="detail-close" onclick="closeVideoModal()">✕</button>
+    <div style="position:relative;padding-top:56.25%;width:100%">
+      <iframe id="video-iframe" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div class="detail-overlay" id="video-modal">
+  <div class="detail-box" style="width:90vw;max-width:700px;background:#000;padding:0;border-radius:14px;overflow:hidden">
+    <button class="detail-close" onclick="closeVideo()">✕</button>
+    <div style="width:100%">
+      <video id="video-player" controls autoplay playsinline style="width:100%;display:block;max-height:80vh" preload="auto">
+        <source id="video-source" src="" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<script>
+let adminLoggedIn = !!sessionStorage.getItem('anaqaAdmin');
+let cart = {};
+let products = [];
+let _detailProduct = null;
+
+// ============ PRODUCTS DATA ============
+const defaultProducts = [
+  {id:1, name:'فستان بناتي مطرز', cat:'فساتين', price:199, oldPrice:0, desc:'فستان بناتي ناعم بتطريز فاخر', details:'الخامة: قطن • المقاسات: 4-12 سنوات • الألوان: وردي، أبيض', sizes:'S,M,L', colors:'وردي، أبيض', img:'images/42882.jpg'},
+  {id:2, name:'طقم شتوي للبنات', cat:'أطقم', price:249, oldPrice:0, desc:'طقم شتوي كامل بنطلون + بلوفر', details:'الخامة: صوف مخلوط • المقاسات: 4-12 سنوات', sizes:'S,M,L', colors:'بيج، رمادي', img:'images/42883.jpg'},
+  {id:3, name:'بيجامة قطنية ناعمة', cat:'شتوي', price:129, oldPrice:179, desc:'بيجامة قطن 100% مريحة للنوم', details:'الخامة: قطن • المقاسات: 4-12 سنوات', sizes:'S,M,L', colors:'وردي، بنفسجي', img:'images/42884.jpg'},
+  {id:4, name:'جاكيت بناتي شتوي', cat:'شتوي', price:299, oldPrice:399, desc:'جاكيت مبطن شتوي دافئ', details:'الخامة: بوليستر • المقاسات: 4-12 سنوات', sizes:'M,L,XL', colors:'أحمر، كحلي', img:'images/42882.jpg'},
+  {id:5, name:'فستان أميرة', cat:'فساتين', price:189, oldPrice:0, desc:'فستان أميرة بتطريز وترتر', details:'الخامة: تول • المقاسات: 4-10 سنوات', sizes:'S,M,L', colors:'وردي، أبيض', img:'images/42883.jpg'},
+  {id:6, name:'طقم صيفي قصير', cat:'أطقم', price:159, oldPrice:0, desc:'تيشيرت + شورت بناتي صيفي', details:'الخامة: قطن • المقاسات: 4-12 سنوات', sizes:'S,M,L,XL', colors:'متعدد الألوان', img:'images/42884.jpg'},
+  {id:7, name:'عصابة رأس + دبوس شعر', cat:'إكسسوارات', price:39, oldPrice:59, desc:'طقم إكسسوارات شعر بناتي', details:'الخامة: قماش + بلاستيك', sizes:'واحد', colors:'متنوع', img:'images/42882.jpg'},
+  {id:9, name:'تشكيلة 1', cat:'أطقم', price:189, oldPrice:0, desc:'تشكيلة مميزة من ملابس البنات', details:'مشاهدة الفيديو قبل الطلب', sizes:'S,M,L', colors:'متنوع', img:'images/42882.jpg'},
+  {id:10, name:'تشكيلة 2', cat:'أطقم', price:280, oldPrice:0, desc:'تشكيلة مميزة من ملابس البنات', details:'مشاهدة الفيديو قبل الطلب', sizes:'S,M,L', colors:'متنوع', img:'images/42883.jpg'},
+  {id:11, name:'تشكيلة 3', cat:'أطقم', price:280, oldPrice:0, desc:'تشكيلة مميزة من ملابس البنات', details:'مشاهدة الفيديو قبل الطلب', sizes:'S,M,L', colors:'متنوع', img:'images/42884.jpg'},
+  {id:8, name:'حقيبة يد بناتية', cat:'إكسسوارات', price:89, oldPrice:0, desc:'حقيبة يد صغيرة للخروج', details:'الخامة: قماش • مقاس مناسب للأطفال', sizes:'واحد', colors:'وردي، أحمر', img:'images/42883.jpg'},
+];
+
+function loadProducts() {
+  try {
+    const saved = localStorage.getItem('anaqa-products');
+    products = saved ? JSON.parse(saved) : [...defaultProducts];
+  } catch(e) { products = [...defaultProducts]; }
+  saveProducts();
+}
+
+function saveProducts() {
+  localStorage.setItem('anaqa-products', JSON.stringify(products));
+}
+
+// ============ TABS ============
+function showTab(name, e) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const tab = document.getElementById('tab-'+name);
+  if (tab) tab.classList.add('active');
+  const names = { home:'الرئيسية', shop:'المتجر', sales:'التخفيضات', about:'من نحن', contact:'تواصل معنا', admin:'لوحة التحكم' };
+  document.querySelectorAll('nav button').forEach(b => {
+    if (b.innerText.indexOf(names[name]) !== -1) b.classList.add('active');
+  });
+  if (name === 'shop') renderShop();
+  if (name === 'sales') renderSales();
+  if (name === 'admin') { renderAdminProducts(); renderAdminOrders(); updateStats(); }
+  if (name === 'home') renderBestsellers();
+}
+
+// ============ RENDER ============
+function renderBestsellers() {
+  const grid = document.getElementById('bestsellers-grid');
+  grid.innerHTML = products.slice(0,7).map(p => productCardHTML(p)).join('');
+}
+
+function renderShop() {
+  const cat = document.getElementById('shop-cat').value;
+  const from = parseFloat(document.getElementById('price-from').value) || 0;
+  const to = parseFloat(document.getElementById('price-to').value) || Infinity;
+  const q = document.getElementById('shop-search').value.toLowerCase();
+  const filtered = products.filter(p => {
+    if (cat && p.cat !== cat) return false;
+    if (p.price < from || p.price > to) return false;
+    if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('shop-grid').innerHTML = filtered.length ? filtered.map(p => productCardHTML(p)).join('') : '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">لا توجد منتجات</div>';
+}
+
+function renderSales() {
+  const onSale = products.filter(p => p.oldPrice > 0);
+  document.getElementById('sales-grid').innerHTML = onSale.length ? onSale.map(p => productCardHTML(p)).join('') : '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">لا توجد تخفيضات حالياً</div>';
+}
+
+function filterShop(cat) {
+  showTab('shop', event);
+  document.getElementById('shop-cat').value = cat;
+  renderShop();
+}
+
+function productCardHTML(p) {
+  const hasSale = p.oldPrice > 0;
+  return '<div class="product-card" onclick="showDetail('+p.id+')">'+
+    '<div class="prod-img">'+ (p.img ? '<img src="'+p.img+'" alt="">' : '👗') +'</div>'+
+    '<div class="prod-body">'+
+    '<div class="prod-name">'+p.name+'</div>'+
+    '<div class="prod-price">'+ (hasSale ? '<span class="prod-old-price">'+p.oldPrice+'</span> ' : '') + p.price+' درهم</div>'+
+    '<button class="prod-btn" onclick="event.stopPropagation();addToCart('+p.id+')">أضيفي للسلة</button>'+
+    '</div></div>';
+}
+
+// ============ DETAIL ============
+function showDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  _detailProduct = p;
+  document.getElementById('detail-img').innerHTML = p.img ? '<img src="'+p.img+'" alt="">' : '👗';
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-price').innerHTML = (p.oldPrice ? '<span class="detail-old">'+p.oldPrice+' درهم</span> ' : '') + p.price + ' درهم';
+  document.getElementById('detail-old').textContent = '';
+  document.getElementById('detail-desc').textContent = p.desc;
+  document.getElementById('detail-info').innerHTML = (p.details || '') + '<br><br><strong>المقاسات:</strong> '+ p.sizes + '<br><strong>الألوان:</strong> '+ p.colors;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+
+function closeDetail() { document.getElementById('detail-overlay').classList.remove('open'); _detailProduct = null; }
+
+function addFromDetail() {
+  if (_detailProduct) { addToCart(_detailProduct.id); closeDetail(); }
+}
+
+// ============ CART ============
+function addToCart(id) {
+  if (!cart[id]) cart[id] = 0;
+  cart[id]++;
+  updateCart();
+  // feedback
+  const btns = document.querySelectorAll('.prod-btn');
+  btns.forEach(b => { if(b.closest){} });
+}
+
+function updateCart() {
+  const ids = Object.keys(cart).map(Number);
+  const badge = document.getElementById('cart-badge');
+  const total = ids.reduce((s,id) => s + cart[id], 0);
+  badge.textContent = total;
+  badge.classList.toggle('show', total > 0);
+  const container = document.getElementById('cart-items'), footer = document.getElementById('cart-footer');
+  if (!ids.length) { container.innerHTML = '<div class="cart-empty">السلة فاضية</div>'; footer.style.display = 'none'; return; }
+  footer.style.display = '';
+  let grand = 0;
+  container.innerHTML = ids.map(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return '';
+    const qty = cart[id];
+    const sub = p.price * qty;
+    grand += sub;
+    return '<div class="cart-item">'+
+      '<div class="cart-item-name">'+p.name+'</div>'+
+      '<div class="cart-item-single">'+p.price+' درهم × '+qty+'</div>'+
+      '<div class="cart-qty-row">'+
+        '<button class="qty-btn" onclick="changeQty('+id+',-1)">−</button>'+
+        '<input class="qty-input" type="number" min="0" value="'+qty+'" onchange="setQty('+id+',this.value)">'+
+        '<button class="qty-btn" onclick="changeQty('+id+',1)">+</button>'+
+      '</div>'+
+      '<div class="cart-sub">المجموع: '+sub+' درهم</div></div>';
+  }).join('');
+  document.getElementById('cart-total').innerHTML = '<span style="font-size:16px">المجموع الكلي: <strong style="font-size:20px;color:var(--pink)">'+grand+' درهم</strong></span>';
+}
+
+function changeQty(id, d) {
+  if (!cart[id]) return;
+  cart[id] = Math.max(0, cart[id] + d);
+  if (cart[id] === 0) delete cart[id];
+  updateCart();
+}
+
+function setQty(id, v) {
+  const val = parseInt(v) || 0;
+  if (val <= 0) { delete cart[id]; } else { cart[id] = val; }
+  updateCart();
+}
+
+function toggleCart() { document.getElementById('cart-panel').classList.toggle('open'); }
+
+let _pendingAddress = null;
+
+function openAddressModal() {
+  const ids = Object.keys(cart).map(Number);
+  if (!ids.length) return;
+  // Load saved address if exists
+  const saved = JSON.parse(localStorage.getItem('anaqa-address') || '{}');
+  document.getElementById('addr-name').value = saved.name || '';
+  document.getElementById('addr-phone').value = saved.phone || '';
+  document.getElementById('addr-city').value = saved.city || '';
+  document.getElementById('addr-full').value = saved.full || '';
+  document.getElementById('address-overlay').classList.add('open');
+}
+
+function closeAddress() {
+  document.getElementById('address-overlay').classList.remove('open');
+  _pendingAddress = null;
+}
+
+function submitAddress() {
+  const name = document.getElementById('addr-name').value.trim();
+  const phone = document.getElementById('addr-phone').value.trim();
+  const city = document.getElementById('addr-city').value.trim();
+  const full = document.getElementById('addr-full').value.trim();
+  if (!name || !phone || !city) { alert('يرجى ملء الاسم والهاتف والمدينة'); return; }
+  const address = { name, phone, city, full };
+  localStorage.setItem('anaqa-address', JSON.stringify(address));
+  closeAddress();
+  // Now proceed with order
+  const ids = Object.keys(cart).map(Number);
+  let grand = 0;
+  const items = {};
+  ids.forEach(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    items[id] = { name: p.name, price: p.price, qty: cart[id] };
+    grand += p.price * cart[id];
+  });
+  const orders = getOrders();
+  orders.push({ id: Date.now(), date: new Date().toLocaleString('ar-MA'), items, total: grand, status: 'جديد', address });
+  saveOrders(orders);
+  // Send WhatsApp with address
+  let msg = '🛒 *طلب جديد — أناقة شوب*\n\n';
+  ids.forEach(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const qty = cart[id];
+    const sub = p.price * qty;
+    msg += '• '+p.name+'\n  '+qty+' × '+p.price+' درهم = '+sub+' درهم\n\n';
+  });
+  msg += '💰 *المجموع: '+grand+' درهم*\n\n';
+  msg += '📍 *معلومات التوصيل:*\n';
+  msg += '👤 '+name+'\n📞 '+phone+'\n🏙️ '+city;
+  if (full) msg += '\n📮 '+full;
+  msg += '\n\n💵 الدفع عند الاستلام';
+  window.open('https://wa.me/212675328590?text='+encodeURIComponent(msg), '_blank');
+  cart = {}; updateCart(); toggleCart();
+}
+
+function confirmOrder() {
+  const ids = Object.keys(cart).map(Number);
+  if (!ids.length) return;
+  openAddressModal();
+}
+
+function cancelOrder() {
+  if (!Object.keys(cart).length) return;
+  if (!confirm('إلغاء الطلب?')) return;
+  cart = {}; updateCart(); toggleCart();
+}
+
+function sendWhatsApp() {
+  const ids = Object.keys(cart).map(Number);
+  if (!ids.length) return;
+  let grand = 0;
+  let msg = '🛒 *طلب جديد — أناقة شوب*\n\n';
+  ids.forEach(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const qty = cart[id];
+    const sub = p.price * qty;
+    grand += sub;
+    msg += '• '+p.name+'\n  '+qty+' × '+p.price+' درهم = '+sub+' درهم\n\n';
+  });
+  msg += '💰 *المجموع: '+grand+' درهم*\n\n💵 الدفع عند الاستلام';
+  window.open('https://wa.me/212675328590?text='+encodeURIComponent(msg), '_blank');
+}
+
+// ============ ORDERS ============
+function getOrders() { try { return JSON.parse(localStorage.getItem('anaqa-orders') || '[]'); } catch(e) { return []; } }
+function saveOrders(o) { localStorage.setItem('anaqa-orders', JSON.stringify(o)); }
+
+function renderAdminOrders() {
+  const orders = getOrders();
+  const container = document.getElementById('admin-orders-list');
+  if (!orders.length) { container.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:20px">لا توجد طلبات بعد</div>'; return; }
+  container.innerHTML = orders.map(o => {
+    const itemsHtml = Object.keys(o.items).map(id => {
+      const it = o.items[id];
+      return '• '+it.name+' ('+it.qty+' × '+it.price+' درهم)';
+    }).join('<br>');
+    const statusClass = o.status === 'جديد' ? 'new' : o.status === 'تم الشحن' ? 'shipped' : o.status === 'تم التسليم' ? 'delivered' : 'cancelled';
+    const addr = o.address;
+    const addrHtml = addr ? '<div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;line-height:1.5">📍 <strong>'+addr.name+'</strong> — '+addr.phone+'<br>🏙️ '+addr.city+(addr.full?'<br>📮 '+addr.full:'')+'</div>' : '';
+    return '<div class="order-card">'+
+      '<div class="order-card-header"><span>#'+o.id+'</span><span>'+o.date+'</span><span class="order-status '+statusClass+'">'+o.status+'</span></div>'+
+      '<div style="font-size:12px;margin-bottom:4px">'+itemsHtml+'</div>'+
+      addrHtml+
+      '<div style="font-size:14px;font-weight:700;color:var(--pink);margin-bottom:6px">المجموع: '+o.total+' درهم</div>'+
+      (adminLoggedIn && o.status === 'جديد' ? '<div style="display:flex;gap:4px">'+
+        '<button onclick="updateOrderStatus('+o.id+',\'تم الشحن\')" style="background:#cce5ff;color:#004085;border:none;border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer">🚚 تم الشحن</button>'+
+        '<button onclick="updateOrderStatus('+o.id+',\'ملغي\')" style="background:#f8d7da;color:#721c24;border:none;border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer">❌ إلغاء</button>'+
+      '</div>' : '')+
+    '</div>';
+  }).join('');
+}
+
+function updateOrderStatus(id, status) {
+  const orders = getOrders();
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  o.status = status;
+  saveOrders(orders);
+  renderAdminOrders();
+}
+
+// ============ ADMIN TABS ============
+function showAdminTab(name, e) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+  const section = document.getElementById('admin-'+name);
+  if (section) section.classList.add('active');
+  if (e && e.target) e.target.classList.add('active');
+  if (name === 'products') renderAdminProducts();
+  if (name === 'orders') renderAdminOrders();
+  if (name === 'dashboard') updateStats();
+}
+// ============ ADMIN ============
+function previewAdminImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  document.getElementById('ap-img-name').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById('ap-img-preview');
+    preview.src = e.target.result;
+    preview.style.display = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+function addProduct() {
+  const name = document.getElementById('ap-name').value.trim();
+  const cat = document.getElementById('ap-cat').value.trim();
+  const price = parseFloat(document.getElementById('ap-price').value);
+  if (!name || !cat || !price) { alert('يرجى ملء الحقول الإجبارية'); return; }
+  const oldPrice = parseFloat(document.getElementById('ap-old').value) || 0;
+  const sizes = document.getElementById('ap-sizes').value.trim() || 'S,M,L';
+  const colors = document.getElementById('ap-colors').value.trim() || '';
+  const desc = document.getElementById('ap-desc').value.trim() || name;
+  const details = document.getElementById('ap-details').value.trim() || '';
+  const imgPreview = document.getElementById('ap-img-preview');
+  const img = imgPreview.style.display !== 'none' ? imgPreview.src : '';
+  const id = Date.now();
+  products.push({ id, name, cat, price, oldPrice, desc, details, sizes, colors, img });
+  saveProducts();
+  renderAdminProducts();
+  document.getElementById('ap-name').value = ''; document.getElementById('ap-cat').value = '';
+  document.getElementById('ap-price').value = ''; document.getElementById('ap-old').value = '';
+  document.getElementById('ap-desc').value = ''; document.getElementById('ap-details').value = '';
+  document.getElementById('ap-sizes').value = ''; document.getElementById('ap-colors').value = '';
+  document.getElementById('ap-img-name').textContent = '';
+  imgPreview.style.display = 'none'; imgPreview.src = '';
+  document.getElementById('ap-img').value = '';
+  alert('✅ تمت إضافة المنتج');
+}
+
+function deleteProduct(id) {
+  if (!confirm('حذف المنتج?')) return;
+  products = products.filter(x => x.id !== id);
+  saveProducts();
+  renderAdminProducts();
+}
+
+function renderAdminProducts() {
+  const container = document.getElementById('admin-products-list');
+  container.innerHTML = '<table class="admin-table"><tr><th>صورة</th><th>الاسم</th><th>الفئة</th><th>السعر</th><th></th></tr>'+
+    products.map(p => '<tr><td style="text-align:center">'+(p.img?'<img src="'+p.img+'" style="width:36px;height:36px;border-radius:6px;object-fit:cover">':'<span style="font-size:18px">👗</span>')+'</td><td>'+p.name+'</td><td>'+p.cat+'</td><td>'+p.price+' درهم</td><td><button onclick="deleteProduct('+p.id+')" style="background:#ffebee;color:#c62828;border:none;border-radius:4px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer">🗑️</button></td></tr>').join('') +
+    '</table>';
+}
+
+function updateStats() {
+  const orders = getOrders();
+  document.getElementById('stats-total').textContent = orders.length;
+  document.getElementById('stats-products').textContent = products.length;
+}
+
+// ============ AUTH ============
+function getAdminCreds() {
+  try { const c = JSON.parse(localStorage.getItem('anaqa-admin-creds')); if (c && c.u && c.p) return c; } catch(e) {}
+  return { u: 'admin', p: 'anaqa2026' };
+}
+
+function toggleAdmin() {
+  if (adminLoggedIn) { if (confirm('تسجيل الخروج?')) adminLogout(); }
+  else document.getElementById('login-overlay').classList.add('open');
+}
+
+function adminLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value.trim();
+  const creds = getAdminCreds();
+  if (u === creds.u && p === creds.p) {
+    adminLoggedIn = true;
+    sessionStorage.setItem('anaqaAdmin', '1');
+    document.getElementById('login-overlay').classList.remove('open');
+    document.getElementById('login-user').value = ''; document.getElementById('login-pass').value = '';
+    updateAdminUI();
+  } else alert('❌ خطأ في اسم المستخدم أو كلمة السر');
+}
+
+function adminLogout() {
+  adminLoggedIn = false;
+  sessionStorage.removeItem('anaqaAdmin');
+  updateAdminUI();
+}
+
+function changeAdminCreds() {
+  const u = document.getElementById('set-admin-user').value.trim();
+  const p = document.getElementById('set-admin-pass').value.trim();
+  const p2 = document.getElementById('set-admin-pass2').value.trim();
+  const msg = document.getElementById('creds-msg');
+  if (!u || !p || !p2) { msg.textContent = '❌ يرجى ملء جميع الحقول'; msg.style.color = '#e53935'; return; }
+  if (p !== p2) { msg.textContent = '❌ كلمة السر غير متطابقة'; msg.style.color = '#e53935'; return; }
+  localStorage.setItem('anaqa-admin-creds', JSON.stringify({ u, p }));
+  document.getElementById('set-admin-user').value = ''; document.getElementById('set-admin-pass').value = ''; document.getElementById('set-admin-pass2').value = '';
+  msg.innerHTML = '✅ تم تغيير بيانات الدخول';
+  msg.style.color = 'var(--green)';
+}
+
+function updateAdminUI() {
+  document.querySelectorAll('.admin-only').forEach(el => el.style.display = adminLoggedIn ? '' : 'none');
+  document.getElementById('admin-btn').innerHTML = adminLoggedIn ? '🔐' : '...';
+}
+
+// ============ SETTINGS ============
+function saveSettings() {
+  const delivery = document.getElementById('set-delivery').value;
+  const delay = document.getElementById('set-delay').value;
+  localStorage.setItem('anaqa-settings', JSON.stringify({ delivery, delay }));
+  alert('✅ تم حفظ الإعدادات');
+}
+
+function uploadSiteImg(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const key = 'anaqa-img-' + type;
+    localStorage.setItem(key, e.target.result);
+    if (type === 'hero') document.getElementById('set-hero-img').value = '(📸 تم رفع الصورة)';
+    else document.getElementById('set-about-img').value = '(📸 تم رفع الصورة)';
+    applySiteImages();
+    alert('✅ تم رفع الصورة');
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveSiteImages() {
+  const heroUrl = document.getElementById('set-hero-img').value.trim();
+  const aboutUrl = document.getElementById('set-about-img').value.trim();
+  if (heroUrl && !heroUrl.startsWith('(📸')) localStorage.setItem('anaqa-img-hero', heroUrl);
+  if (aboutUrl && !aboutUrl.startsWith('(📸')) localStorage.setItem('anaqa-img-about', aboutUrl);
+  applySiteImages();
+  alert('✅ تم حفظ صور الموقع');
+}
+
+function applySiteImages() {
+  let heroImg = localStorage.getItem('anaqa-img-hero');
+  let aboutImg = localStorage.getItem('anaqa-img-about');
+  // Set defaults from local files if none saved
+  if (!heroImg) { heroImg = 'images/42882.jpg'; localStorage.setItem('anaqa-img-hero', heroImg); }
+  if (!aboutImg) { aboutImg = 'images/42883.jpg'; localStorage.setItem('anaqa-img-about', aboutImg); }
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    hero.style.backgroundImage = 'linear-gradient(135deg, rgba(45,27,54,0.85) 0%, rgba(232,67,147,0.75) 50%, rgba(212,165,116,0.7) 100%), url("'+heroImg+'")';
+  }
+  const about = document.querySelector('.about-img img');
+  if (about && aboutImg) about.src = aboutImg;
+  // Load settings fields
+  const settings = JSON.parse(localStorage.getItem('anaqa-settings') || '{}');
+  if (settings.delivery) document.getElementById('set-delivery').value = settings.delivery;
+  if (settings.delay) document.getElementById('set-delay').value = settings.delay;
+  const heroInput = document.getElementById('set-hero-img');
+  const aboutInput = document.getElementById('set-about-img');
+  if (heroInput && heroImg && !heroImg.startsWith('data:')) heroInput.value = heroImg;
+  if (aboutInput && aboutImg && !aboutImg.startsWith('data:')) aboutInput.value = aboutImg;
+}
+
+// ============ CONTACT ============
+function sendContactMsg() {
+  const name = document.getElementById('contact-name').value.trim();
+  const phone = document.getElementById('contact-phone').value.trim();
+  const subject = document.getElementById('contact-subject').value.trim();
+  const msg = document.getElementById('contact-msg').value.trim();
+  if (!name || !msg) { alert('يرجى إدخال الاسم والرسالة'); return; }
+  let text = '👤 *' + name + '*';
+  if (phone) text += '\n📞 ' + phone;
+  if (subject) text += '\n📝 ' + subject;
+  text += '\n\n' + msg;
+  window.open('https://wa.me/212675328590?text=' + encodeURIComponent(text), '_blank');
+}
+
+// ============ INIT ============
+loadProducts();
+updateAdminUI();
+renderBestsellers();
+applySiteImages();
+
+document.getElementById('detail-overlay').addEventListener('click', function(e) { if (e.target === this) closeDetail(); });
+document.getElementById('login-overlay').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+document.getElementById('address-overlay').addEventListener('click', function(e) { if (e.target === this) closeAddress(); });
+document.getElementById('video-modal').addEventListener('click', function(e) { if (e.target === this) closeVideo(); });
+
+// ============ VIDEO PLAYER ============
+function openVideo(file) {
+  const player = document.getElementById('video-player');
+  const source = document.getElementById('video-source');
+  source.src = 'videos/' + file + '.mp4';
+  player.load();
+  document.getElementById('video-modal').classList.add('open');
+}
+
+function closeVideo() {
+  const player = document.getElementById('video-player');
+  player.pause();
+  player.currentTime = 0;
+  document.getElementById('video-modal').classList.remove('open');
+}
+
+function closeVideoModal() {
+  document.getElementById('video-overlay').classList.remove('open');
+  const iframe = document.getElementById('video-iframe');
+  if (iframe) iframe.src = '';
+}
+
+
+</script>
+</body>
+</html>
+
